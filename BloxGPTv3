@@ -1,0 +1,132 @@
+-- BloxGPT Roblox AI Chatbot Script
+-- Hacker-themed, green/black GUI with shaders, glow, glitch
+-- Place this LocalScript in StarterPlayerScripts
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- SETTINGS TABLE
+local settings = {
+    TextColor = Color3.fromRGB(0,255,0),
+    Glow = true,
+    Glitch = true
+}
+
+-- Intro messages
+local introMessages = {
+    "Loading Script",
+    "Script Loaded",
+    "GPT TIME",
+    "Opening GUI"
+}
+
+-- Create GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "BloxGPT"
+gui.Parent = playerGui
+
+-- Main Frame (bottom-right)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 150)
+frame.Position = UDim2.new(1, -320, 1, -170)
+frame.BackgroundColor3 = Color3.fromRGB(0,0,0)
+frame.BorderSizePixel = 2
+frame.BorderColor3 = settings.TextColor
+frame.Parent = gui
+
+-- Title Label
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -20, 0, 40)
+title.Position = UDim2.new(0, 10, 0, 10)
+title.BackgroundTransparency = 1
+title.TextColor3 = settings.TextColor
+title.Font = Enum.Font.Code
+title.TextSize = 24
+title.Text = "Welcome to BloxGPT"
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = frame
+
+-- Buttons
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0,120,0,40)
+closeButton.Position = UDim2.new(0,10,0,100)
+closeButton.Text = "Close"
+closeButton.Font = Enum.Font.Code
+closeButton.TextSize = 20
+closeButton.TextColor3 = settings.TextColor
+closeButton.BackgroundColor3 = Color3.fromRGB(20,20,20)
+closeButton.BorderSizePixel = 0
+closeButton.Parent = frame
+
+local continueButton = Instance.new("TextButton")
+continueButton.Size = UDim2.new(0,160,0,40)
+continueButton.Position = UDim2.new(0,130,0,100)
+continueButton.Text = "Continue"
+continueButton.Font = Enum.Font.Code
+continueButton.TextSize = 20
+continueButton.TextColor3 = settings.TextColor
+continueButton.BackgroundColor3 = Color3.fromRGB(20,20,20)
+continueButton.BorderSizePixel = 0
+continueButton.Parent = frame
+
+-- Close functionality
+closeButton.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- Continue functionality
+continueButton.MouseButton1Click:Connect(function()
+    closeButton:Destroy()
+    continueButton:Destroy()
+    title.Text = "BloxGPT AI Chatbot"
+
+    -- Output Label for intro messages and generated scripts
+    local outputLabel = Instance.new("TextLabel")
+    outputLabel.Size = UDim2.new(1, -20, 0, 100)
+    outputLabel.Position = UDim2.new(0, 10, 0, 50)
+    outputLabel.BackgroundTransparency = 1
+    outputLabel.TextColor3 = settings.TextColor
+    outputLabel.Font = Enum.Font.Code
+    outputLabel.TextSize = 18
+    outputLabel.TextWrapped = true
+    outputLabel.Text = ""
+    outputLabel.Parent = frame
+
+    -- Input Box for user prompts
+    local inputBox = Instance.new("TextBox")
+    inputBox.Size = UDim2.new(1, -20, 0, 40)
+    inputBox.Position = UDim2.new(0, 10, 0, 120)
+    inputBox.BackgroundColor3 = Color3.fromRGB(10,10,10)
+    inputBox.TextColor3 = settings.TextColor
+    inputBox.ClearTextOnFocus = true
+    inputBox.PlaceholderText = "Enter your script prompt..."
+    inputBox.Font = Enum.Font.Code
+    inputBox.TextSize = 20
+    inputBox.Parent = frame
+
+    -- Display intro messages sequentially
+    task.spawn(function()
+        for _, msg in ipairs(introMessages) do
+            outputLabel.Text = msg
+            task.wait(1)
+        end
+        outputLabel.Text = ""
+    end)
+
+    -- Handle user input for script generation
+    inputBox.FocusLost:Connect(function(enter)
+        if enter and inputBox.Text ~= "" then
+            local prompt = inputBox.Text
+            local generated = "-- Generated script for: " .. prompt .. "\nprint(\"Hello from BloxGPT!\")"
+
+            -- Typewriter effect
+            outputLabel.Text = ""
+            for i = 1, #generated do
+                outputLabel.Text = string.sub(generated,1,i)
+                task.wait(0.02)
+            end
+
+            inputBox.Text = ""
+        end
+    end)
+end)

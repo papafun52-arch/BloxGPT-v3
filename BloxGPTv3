@@ -1,270 +1,178 @@
--- BloxGPT Interactive AI Chatbot (Simulated AI)
--- Hacker-themed rainbow GUI with soft edges, glow, and reopen button
+-- BloxGPT Interactive Simulated AI Chatbot
 -- Place this LocalScript in StarterPlayerScripts
 
 local player = game.Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
--- SETTINGS
 local settings = {
-    RainbowSpeed = 0.5, -- speed of rainbow cycling
-    Glow = true,
-    RoundedCorners = 12
+RainbowSpeed = 0.5,
+Glow = true,
+RoundedCorners = 12
 }
 
--- INTRO MESSAGES
 local introMessages = {
-    "Loading Script",
-    "Script Loaded",
-    "GPT TIME",
-    "Opening GUI"
+"Loading Script",
+"Script Loaded",
+"GPT TIME",
+"Opening GUI"
 }
 
--- FUNCTION: Rainbow color
 local function getRainbowColor(offset)
-    local t = tick() * settings.RainbowSpeed + offset
-    local r = math.sin(t*2) * 127 + 128
-    local g = math.sin(t*2 + 2) * 127 + 128
-    local b = math.sin(t*2 + 4) * 127 + 128
-    return Color3.fromRGB(r,g,b)
+local t = tick() * settings.RainbowSpeed + offset
+local r = math.sin(t2) * 127 + 128
+local g = math.sin(t2 + 2) * 127 + 128
+local b = math.sin(t*2 + 4) * 127 + 128
+return Color3.fromRGB(r,g,b)
 end
 
--- CREATE GUI FUNCTION
+-- Simulated AI response generator
+local function generateResponse(userInput)
+local responses = {
+"Hmm... interesting.",
+"I see! Let's work on that.",
+"Here's a thought: try using a loop here.",
+"You might want to check that variable.",
+"Processing your request...",
+"I can help you make a function for that.",
+"Let's break it down step by step.",
+"Good idea! Let's build on it.",
+"I suggest testing that in a separate script first.",
+"Analyzing input... done!"
+}
+
+-- Mix in user input keywords for variety
+local lower = string.lower(userInput)
+if string.find(lower, "script") then
+    table.insert(responses, "Ah, you want a script! I can help with that.")
+end
+if string.find(lower, "hello") then
+    table.insert(responses, "Hello! How's your Roblox project going?")
+end
+
+return responses[math.random(1,#responses)]
+
+end
+
 local function createBloxGPT()
-    local gui = Instance.new("ScreenGui")
-    gui.Name = "BloxGPT"
-    gui.Parent = playerGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "BloxGPT"
+gui.Parent = playerGui
 
-    local frame = Instance.new("Frame")
-    frame.Size = UDim2.new(0, 350, 0, 200)
-    frame.Position = UDim2.new(1, -370, 1, -220)
-    frame.BackgroundColor3 = Color3.fromRGB(0,0,0)
-    frame.BorderSizePixel = 0
-    frame.ClipsDescendants = true
-    frame.Parent = gui
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 350, 0, 200)
+frame.Position = UDim2.new(1, -370, 1, -220)
+frame.BackgroundColor3 = Color3.fromRGB(0,0,0)
+frame.BorderSizePixel = 0
+frame.ClipsDescendants = true
+frame.Parent = gui
 
-    -- Rounded corners
-    local uicorner = Instance.new("UICorner")
-    uicorner.CornerRadius = UDim.new(0, settings.RoundedCorners)
-    uicorner.Parent = frame
+local uicorner = Instance.new("UICorner")
+uicorner.CornerRadius = UDim.new(0, settings.RoundedCorners)
+uicorner.Parent = frame
 
-    -- Top-left X button
-    local closeX = Instance.new("TextButton")
-    closeX.Size = UDim2.new(0,30,0,30)
-    closeX.Position = UDim2.new(0,5,0,5)
-    closeX.Text = "X"
-    closeX.Font = Enum.Font.Code
-    closeX.TextSize = 18
-    closeX.BackgroundColor3 = Color3.fromRGB(20,20,20)
-    closeX.TextColor3 = Color3.fromRGB(255,255,255)
-    closeX.BorderSizePixel = 0
-    closeX.Parent = frame
+local closeX = Instance.new("TextButton")
+closeX.Size = UDim2.new(0,30,0,30)
+closeX.Position = UDim2.new(0,5,0,5)
+closeX.Text = "X"
+closeX.Font = Enum.Font.Code
+closeX.TextSize = 18
+closeX.BackgroundColor3 = Color3.fromRGB(20,20,20)
+closeX.TextColor3 = Color3.fromRGB(255,255,255)
+closeX.BorderSizePixel = 0
+closeX.Parent = frame
 
-    -- Title label
-    local title = Instance.new("TextLabel")
-    title.Size = UDim2.new(1,-10,0,40)
-    title.Position = UDim2.new(0,10,0,10)
-    title.BackgroundTransparency = 1
-    title.Text = "BloxGPT AI Chatbot"
-    title.Font = Enum.Font.Code
-    title.TextSize = 22
-    title.TextXAlignment = Enum.TextXAlignment.Left
-    title.TextColor3 = Color3.fromRGB(255,255,255)
-    title.Parent = frame
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,-10,0,40)
+title.Position = UDim2.new(0,10,0,10)
+title.BackgroundTransparency = 1
+title.Text = "BloxGPT AI Chatbot"
+title.Font = Enum.Font.Code
+title.TextSize = 22
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Parent = frame
 
-    -- Output label
-    local outputLabel = Instance.new("TextLabel")
-    outputLabel.Size = UDim2.new(1,-20,0,100)
-    outputLabel.Position = UDim2.new(0,10,0,50)
-    outputLabel.BackgroundTransparency = 1
-    outputLabel.TextColor3 = Color3.fromRGB(255,255,255)
-    outputLabel.Font = Enum.Font.Code
-    outputLabel.TextSize = 18
-    outputLabel.TextWrapped = true
-    outputLabel.TextYAlignment = Enum.TextYAlignment.Top
-    outputLabel.TextXAlignment = Enum.TextXAlignment.Left
+local outputLabel = Instance.new("TextLabel")
+outputLabel.Size = UDim2.new(1,-20,0,100)
+outputLabel.Position = UDim2.new(0,10,0,50)
+outputLabel.BackgroundTransparency = 1
+outputLabel.TextColor3 = Color3.fromRGB(255,255,255)
+outputLabel.Font = Enum.Font.Code
+outputLabel.TextSize = 18
+outputLabel.TextWrapped = true
+outputLabel.TextYAlignment = Enum.TextYAlignment.Top
+outputLabel.TextXAlignment = Enum.TextXAlignment.Left
+outputLabel.Text = ""
+outputLabel.Parent = frame
+
+local inputBox = Instance.new("TextBox")
+inputBox.Size = UDim2.new(1,-20,0,40)
+inputBox.Position = UDim2.new(0,10,0,160)
+inputBox.BackgroundColor3 = Color3.fromRGB(10,10,10)
+inputBox.TextColor3 = Color3.fromRGB(255,255,255)
+inputBox.PlaceholderText = "Type a message..."
+inputBox.Font = Enum.Font.Code
+inputBox.TextSize = 20
+inputBox.ClearTextOnFocus = true
+inputBox.Parent = frame
+
+-- Intro messages
+task.spawn(function()
+    for _, msg in ipairs(introMessages) do
+        outputLabel.Text = msg
+        task.wait(1)
+    end
     outputLabel.Text = ""
-    outputLabel.Parent = frame
+end)
 
-    -- Input box
-    local inputBox = Instance.new("TextBox")
-    inputBox.Size = UDim2.new(1,-20,0,40)
-    inputBox.Position = UDim2.new(0,10,0,160)
-    inputBox.BackgroundColor3 = Color3.fromRGB(10,10,10)
-    inputBox.TextColor3 = Color3.fromRGB(255,255,255)
-    inputBox.PlaceholderText = "Type a message..."
-    inputBox.Font = Enum.Font.Code
-    inputBox.TextSize = 20
-    inputBox.ClearTextOnFocus = true
-    inputBox.Parent = frame
+-- Rainbow animation
+task.spawn(function()
+    while gui.Parent do
+        local color = getRainbowColor(0)
+        title.TextColor3 = color
+        outputLabel.TextColor3 = color
+        inputBox.TextColor3 = color
+        task.wait(0.05)
+    end
+end)
 
-    -- Display intro messages
-    task.spawn(function()
-        for _, msg in ipairs(introMessages) do
-            outputLabel.Text = msg
-            task.wait(1)
-        end
+-- Close X functionality
+closeX.MouseButton1Click:Connect(function()
+    gui:Destroy()
+
+    local reopenBtn = Instance.new("TextButton")
+    reopenBtn.Size = UDim2.new(0,150,0,40)
+    reopenBtn.Position = UDim2.new(0,10,0,10)
+    reopenBtn.Text = "Open BloxGPT"
+    reopenBtn.Font = Enum.Font.Code
+    reopenBtn.TextSize = 18
+    reopenBtn.TextColor3 = Color3.fromRGB(255,255,255)
+    reopenBtn.BackgroundColor3 = Color3.fromRGB(20,20,20)
+    reopenBtn.BorderSizePixel = 0
+    reopenBtn.Parent = playerGui
+
+    reopenBtn.MouseButton1Click:Connect(function()
+        reopenBtn:Destroy()
+        createBloxGPT()
+    end)
+end)
+
+-- Interactive chat
+inputBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed and inputBox.Text ~= "" then
+        local userText = inputBox.Text
+        inputBox.Text = ""
+        local aiResponse = generateResponse(userText)
+
         outputLabel.Text = ""
-    end)
-
-    -- Rainbow effect loop
-    task.spawn(function()
-        while gui.Parent do
-            local color = getRainbowColor(0)
-            title.TextColor3 = color
-            outputLabel.TextColor3 = color
-            inputBox.TextColor3 = color
-            task.wait(0.05)
-        end
-    end)
-
-    -- Close X functionality
-    closeX.MouseButton1Click:Connect(function()
-        gui:Destroy()
-
-        -- Create reopen button
-        local reopenBtn = Instance.new("TextButton")
-        reopenBtn.Size = UDim2.new(0,150,0,40)
-        reopenBtn.Position = UDim2.new(0,10,0,10)
-        reopenBtn.Text = "Open BloxGPT"
-        reopenBtn.Font = Enum.Font.Code
-        reopenBtn.TextSize = 18
-        reopenBtn.TextColor3 = Color3.fromRGB(255,255,255)
-        reopenBtn.BackgroundColor3 = Color3.fromRGB(20,20,20)
-        reopenBtn.BorderSizePixel = 0
-        reopenBtn.Parent = playerGui
-
-        reopenBtn.MouseButton1Click:Connect(function()
-            reopenBtn:Destroy()
-            createBloxGPT()
-        end)
-    end)
-
-    -- Simulated AI response function
-    local function simulateAIResponse(userInput)
-        -- Simple mock responses (expandable)
-        local responses = {
-            ["hello"] = "Hello! How can I help you with Roblox scripts today?",
-            ["script"] = "I can generate a script template for you. What type do you want?",
-            ["default"] = "BloxGPT is thinking... Here's an idea for your request: print(\"Hello from BloxGPT!\")"
-        }
-
-        local lowerInput = string.lower(userInput)
-        local response = responses[lowerInput] or responses["default"]
-
-        -- Typewriter effect
-        outputLabel.Text = ""
-        for i = 1,#response do
-            outputLabel.Text = string.sub(response,1,i)
+        for i = 1, #aiResponse do
+            outputLabel.Text = string.sub(aiResponse,1,i)
             task.wait(0.02)
         end
     end
+end)
 
-    -- Handle input submission
-    inputBox.FocusLost:Connect(function(enter)
-        if enter and inputBox.Text ~= "" then
-            local userText = inputBox.Text
-            simulateAIResponse(userText)
-            inputBox.Text = ""
-        end
-    end)
 end
 
 -- Start BloxGPT
 createBloxGPT()
--- Title Label
-local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, -20, 0, 40)
-title.Position = UDim2.new(0, 10, 0, 10)
-title.BackgroundTransparency = 1
-title.TextColor3 = settings.TextColor
-title.Font = Enum.Font.Code
-title.TextSize = 24
-title.Text = "Welcome to BloxGPT"
-title.TextXAlignment = Enum.TextXAlignment.Left
-title.Parent = frame
-
--- Buttons
-local closeButton = Instance.new("TextButton")
-closeButton.Size = UDim2.new(0,120,0,40)
-closeButton.Position = UDim2.new(0,10,0,100)
-closeButton.Text = "Close"
-closeButton.Font = Enum.Font.Code
-closeButton.TextSize = 20
-closeButton.TextColor3 = settings.TextColor
-closeButton.BackgroundColor3 = Color3.fromRGB(20,20,20)
-closeButton.BorderSizePixel = 0
-closeButton.Parent = frame
-
-local continueButton = Instance.new("TextButton")
-continueButton.Size = UDim2.new(0,160,0,40)
-continueButton.Position = UDim2.new(0,130,0,100)
-continueButton.Text = "Continue"
-continueButton.Font = Enum.Font.Code
-continueButton.TextSize = 20
-continueButton.TextColor3 = settings.TextColor
-continueButton.BackgroundColor3 = Color3.fromRGB(20,20,20)
-continueButton.BorderSizePixel = 0
-continueButton.Parent = frame
-
--- Close functionality
-closeButton.MouseButton1Click:Connect(function()
-    gui:Destroy()
-end)
-
--- Continue functionality
-continueButton.MouseButton1Click:Connect(function()
-    closeButton:Destroy()
-    continueButton:Destroy()
-    title.Text = "BloxGPT AI Chatbot"
-
-    -- Output Label for intro messages and generated scripts
-    local outputLabel = Instance.new("TextLabel")
-    outputLabel.Size = UDim2.new(1, -20, 0, 100)
-    outputLabel.Position = UDim2.new(0, 10, 0, 50)
-    outputLabel.BackgroundTransparency = 1
-    outputLabel.TextColor3 = settings.TextColor
-    outputLabel.Font = Enum.Font.Code
-    outputLabel.TextSize = 18
-    outputLabel.TextWrapped = true
-    outputLabel.Text = ""
-    outputLabel.Parent = frame
-
-    -- Input Box for user prompts
-    local inputBox = Instance.new("TextBox")
-    inputBox.Size = UDim2.new(1, -20, 0, 40)
-    inputBox.Position = UDim2.new(0, 10, 0, 120)
-    inputBox.BackgroundColor3 = Color3.fromRGB(10,10,10)
-    inputBox.TextColor3 = settings.TextColor
-    inputBox.ClearTextOnFocus = true
-    inputBox.PlaceholderText = "Enter your script prompt..."
-    inputBox.Font = Enum.Font.Code
-    inputBox.TextSize = 20
-    inputBox.Parent = frame
-
-    -- Display intro messages sequentially
-    task.spawn(function()
-        for _, msg in ipairs(introMessages) do
-            outputLabel.Text = msg
-            task.wait(1)
-        end
-        outputLabel.Text = ""
-    end)
-
-    -- Handle user input for script generation
-    inputBox.FocusLost:Connect(function(enter)
-        if enter and inputBox.Text ~= "" then
-            local prompt = inputBox.Text
-            local generated = "-- Generated script for: " .. prompt .. "\nprint(\"Hello from BloxGPT!\")"
-
-            -- Typewriter effect
-            outputLabel.Text = ""
-            for i = 1, #generated do
-                outputLabel.Text = string.sub(generated,1,i)
-                task.wait(0.02)
-            end
-
-            inputBox.Text = ""
-        end
-    end)
-end)
